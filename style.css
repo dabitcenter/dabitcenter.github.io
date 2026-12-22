@@ -223,7 +223,7 @@ article[id],
 .btn-call svg { color: #fff; }
 
 .btn-call:hover {
-  background: #B64200;
+  background: var(--navy);
   color: #fff;
   transform: translateY(-1px);
   box-shadow: 0 10px 22px -8px rgba(234, 85, 5, 0.42);
