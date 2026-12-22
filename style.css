@@ -46,7 +46,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.7;
   font-weight: 400;
   word-break: keep-all;
@@ -3482,7 +3482,7 @@ body.lightbox-open {
     padding: 0 6px;
     border-radius: 12px;
     border: 1.5px solid transparent;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -3494,8 +3494,10 @@ body.lightbox-open {
   }
 
   .mb-call {
-    background: var(--navy);
+    background: var(--orange);
     color: #fff;
+    font-size: 19px;
+    font-weight: 800;
   }
 
   .mb-kakao {
