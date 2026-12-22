@@ -1,6 +1,6 @@
 # 다빛언어인지심리연구소 홈페이지
 
-정적 HTML·CSS·바닐라 JS 사이트입니다. 공개본은 GitHub Pages에서 서비스됩니다.
+정적 HTML·CSS·바닐라 JS 사이트입니다. 공개 주소: https://www.dabitcenter.kr (GitHub Actions를 통한 GitHub Pages 배포)
 
 ## 수정 위치
 - 화면 본문, 연락처, 주소, 운영시간, 가격: `index.html`
