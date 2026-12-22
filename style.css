@@ -5,6 +5,8 @@
 
 :root {
   --navy: #0C16B3;
+  --green: #5BC208;
+  --green-soft: #EEF8E9;
   --navy-dark: #0C16B3;
   --navy-deep: #0C16B3;
   --orange: #EA5505;
@@ -17,7 +19,7 @@
   --line-soft: #DDE3D8;
   --line-strong: #DDE3D8;
   --text: #1E2230;
-  --muted: #5B6778;
+  --muted: #5A6070;
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 24px;
@@ -73,7 +75,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(35, 62, 104, 0.45);
+  outline: 3px solid rgba(12, 22, 179, 0.45);
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -183,7 +185,7 @@ article[id],
 .btn-primary:hover {
   background: var(--navy-dark);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -8px rgba(35, 62, 104, 0.45);
+  box-shadow: 0 10px 22px -8px rgba(12, 22, 179, 0.45);
 }
 
 .btn-kakao {
@@ -199,7 +201,7 @@ article[id],
 .btn-kakao:hover {
   background: #FFFF0D;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -10px rgba(245, 183, 0, 0.7);
+  box-shadow: 0 10px 22px -10px rgba(255, 255, 13, 0.7);
 }
 
 .btn-outline {
@@ -210,21 +212,21 @@ article[id],
 
 /* 가운데 전화 상담 버튼: Deep Navy 외곽선 */
 .btn-call {
-  background: #fff;
-  color: var(--navy);
-  border-color: var(--navy);
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+  font-size: 19px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.btn-call svg {
-  color: var(--navy);
-}
+.btn-call svg { color: #fff; }
 
 .btn-call:hover {
-  background: var(--navy);
+  background: #B64200;
   color: #fff;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -8px rgba(35, 62, 104, 0.42);
+  box-shadow: 0 10px 22px -8px rgba(234, 85, 5, 0.42);
 }
 
 .btn-call:hover svg {
@@ -883,7 +885,7 @@ article[id],
   }
   12%, 62% {
     border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(230, 90, 0, 0.4), var(--shadow-lift);
+    box-shadow: 0 0 0 3px rgba(234, 85, 5, 0.4), var(--shadow-lift);
   }
 }
 
@@ -1014,11 +1016,11 @@ article[id],
 @keyframes subFlash {
   0%, 100% {
     background-color: transparent;
-    box-shadow: 0 0 0 0 rgba(245, 183, 0, 0);
+    box-shadow: 0 0 0 0 rgba(255, 255, 13, 0);
   }
   12%, 62% {
-    background-color: rgba(245, 183, 0, 0.16);
-    box-shadow: 0 0 0 10px rgba(245, 183, 0, 0.16);
+    background-color: rgba(255, 255, 13, 0.16);
+    box-shadow: 0 0 0 10px rgba(255, 255, 13, 0.16);
   }
 }
 
@@ -1060,7 +1062,7 @@ article[id],
   border-radius: 22px;
   border: 1px solid var(--navy-dark);
   background:
-    radial-gradient(circle at 1px 1px, rgba(245, 183, 0, 0.24) 1.4px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 13, 0.24) 1.4px, transparent 1.6px) 0 0 / 26px 26px,
     linear-gradient(155deg, #0C16B3 0%, #0C16B3 45%, #0C16B3 100%);
   color: #fff;
   box-shadow: 0 24px 50px -30px rgba(12, 22, 179, 0.55);
@@ -1164,7 +1166,7 @@ article[id],
 .finder-bar {
   height: 6px;
   border-radius: 999px;
-  background: #E6ECF5;
+  background: #EEF8E9;
   overflow: hidden;
 }
 
@@ -1246,7 +1248,7 @@ article[id],
 
 .opt[aria-pressed="true"] {
   border-color: var(--navy);
-  background: #F0F4FA;
+  background: #EEF8E9;
   color: var(--navy-dark);
   box-shadow: inset 0 0 0 1px var(--navy);
 }
@@ -1646,11 +1648,11 @@ article[id],
 @keyframes testRowFlash {
   0%, 100% {
     background-color: transparent;
-    box-shadow: inset 0 0 0 0 rgba(245, 183, 0, 0);
+    box-shadow: inset 0 0 0 0 rgba(255, 255, 13, 0);
   }
   12%, 62% {
     background-color: #FFFF0D;
-    box-shadow: inset 0 0 0 3px rgba(245, 183, 0, 0.85);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 13, 0.85);
   }
 }
 
@@ -2579,7 +2581,7 @@ article[id],
 }
 
 .space-photo:focus-visible {
-  outline: 3px solid rgba(35, 62, 104, 0.45);
+  outline: 3px solid rgba(12, 22, 179, 0.45);
   outline-offset: 3px;
   border-radius: 18px;
 }
@@ -2845,11 +2847,7 @@ body.lightbox-open {
   color: var(--muted);
 }
 
-.shorts-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
+.shorts-grid, .shorts-head { display: none; }
 
 .shorts-slot {
   position: relative;
@@ -2864,7 +2862,7 @@ body.lightbox-open {
   border-radius: 18px;
   border: 1px solid #0C16B3;
   background:
-    radial-gradient(circle at 1px 1px, rgba(245, 183, 0, 0.28) 1.4px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 13, 0.28) 1.4px, transparent 1.6px) 0 0 / 26px 26px,
     linear-gradient(180deg, #0C16B3 0%, #0C16B3 100%);
   color: #fff;
   text-align: center;
