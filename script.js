@@ -34,6 +34,9 @@
     navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   }
 
+  var brandLink = $('.brand');
+  if (brandLink) brandLink.addEventListener('click', function () { setNavOpen(false); });
+
   if (navToggle && siteNav) {
     navToggle.addEventListener('click', function () {
       setNavOpen(!siteNav.classList.contains('open'));
@@ -114,13 +117,18 @@
      30초 우리 아이 맞춤 찾기
   ------------------------------------------------------------ */
   var AGE = {
+    a0: {
+      label: '만 18개월 미만',
+      tests: [],
+      note: '검사 가능 시기와 방법은 아이의 현재 모습에 따라 달라질 수 있어 상담으로 안내해 드립니다.'
+    },
     a1: {
-      label: '만 18개월~2세',
+      label: '만 18개월~2세 5개월',
       tests: ['language'],
       note: '웩슬러 지능검사는 만 2세 6개월부터, 기질 및 성격검사(TCI)는 만 3세부터, 정서·심리검사는 만 3~4세 전후부터 참고하실 수 있습니다.'
     },
     a2: {
-      label: '만 2세 6개월~3세',
+      label: '만 2세 6개월~3세 11개월',
       tests: ['language', 'wisc'],
       note: '만 3세에 해당하는 경우 기질 및 성격검사(TCI, 만 3세부터)도 참고할 수 있으며, 정서·심리검사는 만 3~4세 전후부터 가능합니다.'
     },
@@ -368,7 +376,7 @@
           '<span>' + escapeHtml(test.min) + '</span>' +
         '</li>'
       );
-    }).join('');
+    }).join('') || '<li class="result-test"><strong>검사 가능 시기 상담</strong><span>카카오톡 또는 전화로 문의해 주세요.</span></li>';
 
     var progItems = recommendedPrograms().map(function (key) {
       var p = PROGRAMS[key];
