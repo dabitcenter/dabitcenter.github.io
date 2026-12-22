@@ -3219,6 +3219,8 @@ body.lightbox-open {
   gap: 26px 40px;
 }
 
+.section-kicker, .badge-icon, .finder-note svg { color: #5BC208; }
+
 .footer-brand {
   display: flex;
   align-items: flex-start;
@@ -3252,18 +3254,21 @@ body.lightbox-open {
   line-height: 1.35;
 }
 
+.footer-brand strong a { color: #fff; text-decoration: none; }
+.footer-brand strong a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .footer-brand p {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  color: #1E2230;
+  color: #fff;
 }
 
 .footer-info p {
   margin: 0 0 6px;
   font-size: 14px;
   line-height: 1.6;
-  color: #1E2230;
+  color: #fff;
 }
 
 .footer-info a {
