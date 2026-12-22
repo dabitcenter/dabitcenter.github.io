@@ -403,8 +403,9 @@
                 <h3 class="finder-question" id="step1Title">1단계 · 아이의 연령을 선택해 주세요</h3>
                 <p class="finder-hint">한 가지만 선택할 수 있습니다.</p>
                 <div class="opt-grid" role="group" aria-labelledby="step1Title">
-                  <button type="button" class="opt" data-group="age" data-value="a1" data-label="만 18개월~2세" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 18개월~2세</span></button>
-                  <button type="button" class="opt" data-group="age" data-value="a2" data-label="만 2세 6개월~3세" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 2세 6개월~3세</span></button>
+                  <button type="button" class="opt" data-group="age" data-value="a0" data-label="만 18개월 미만" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 18개월 미만</span></button>
+                  <button type="button" class="opt" data-group="age" data-value="a1" data-label="만 18개월~2세 5개월" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 18개월~2세 5개월</span></button>
+                  <button type="button" class="opt" data-group="age" data-value="a2" data-label="만 2세 6개월~3세 11개월" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 2세 6개월~3세 11개월</span></button>
                   <button type="button" class="opt" data-group="age" data-value="a3" data-label="만 4~6세" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">만 4~6세</span></button>
                   <button type="button" class="opt" data-group="age" data-value="a4" data-label="초등 이상" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text">초등 이상</span></button>
                 </div>
@@ -926,19 +927,20 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">콘텐츠</p>
-          <h2 class="section-title" id="contentTitle">블로그와 쇼츠</h2>
-          <p class="section-lead">다빛언어인지심리연구소의 이야기를 네이버 블로그와 유튜브 쇼츠에서 만나보세요.</p>
+          <h2 class="section-title" id="contentTitle">블로그 게시글</h2>
+          <p class="section-lead">다빛언어인지심리연구소의 발달·심리 이야기를 네이버 블로그에서 만나보세요.</p>
         </div>
 
         <div class="blog-grid">
+          <!-- TODO: 블로그 글 개별 주소 3개를 전달받으면 각 카드 링크에 연결합니다. -->
           <!-- [교체 슬롯 - 칼럼 카드 1]
                실제 네이버 블로그 글 제목·링크·대표 이미지를 확인한 뒤 아래 카드 내용을 교체하세요.
                현재는 글 제목을 지어내지 않고 블로그 방문 안내 카드로만 표시합니다. -->
           <a class="blog-card" href="https://blog.naver.com/jmihow1202" target="_blank" rel="noopener">
             <span class="blog-label">칼럼 01</span>
             <span class="blog-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14v13H5z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></svg></span>
-            <strong class="blog-title">네이버 블로그에서 확인하세요</strong>
-            <span class="blog-desc">다빛언어인지심리연구소의 블로그로 이동합니다.</span>
+            <strong class="blog-title">주의력이 짧은 아이</strong>
+            <span class="blog-desc">주의집중과 기억·자기조절을 함께 살펴보고, 가정에서 도울 방법을 소개합니다.</span>
             <span class="blog-more">블로그 방문하기 <span aria-hidden="true">→</span></span>
           </a>
           <!-- [교체 슬롯 - 칼럼 카드 2]
@@ -946,8 +948,8 @@
           <a class="blog-card" href="https://blog.naver.com/jmihow1202" target="_blank" rel="noopener">
             <span class="blog-label">칼럼 02</span>
             <span class="blog-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14v13H5z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></svg></span>
-            <strong class="blog-title">네이버 블로그에서 확인하세요</strong>
-            <span class="blog-desc">다빛언어인지심리연구소의 블로그로 이동합니다.</span>
+            <strong class="blog-title">언어이해력 발달이란?</strong>
+            <span class="blog-desc">말을 이해하고 상황에 맞게 반응하는 언어이해력의 발달을 살펴봅니다.</span>
             <span class="blog-more">블로그 방문하기 <span aria-hidden="true">→</span></span>
           </a>
           <!-- [교체 슬롯 - 칼럼 카드 3]
@@ -955,8 +957,8 @@
           <a class="blog-card" href="https://blog.naver.com/jmihow1202" target="_blank" rel="noopener">
             <span class="blog-label">칼럼 03</span>
             <span class="blog-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14v13H5z"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></svg></span>
-            <strong class="blog-title">네이버 블로그에서 확인하세요</strong>
-            <span class="blog-desc">다빛언어인지심리연구소의 블로그로 이동합니다.</span>
+            <strong class="blog-title">우리 아이 언어발달, 또래보다 늦다면 확인해야 할 5가지</strong>
+            <span class="blog-desc">언어발달 요소와 또래보다 늦게 느껴질 때 함께 살펴볼 내용을 정리했습니다.</span>
             <span class="blog-more">블로그 방문하기 <span aria-hidden="true">→</span></span>
           </a>
         </div>
