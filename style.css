@@ -4011,3 +4011,132 @@ body.lightbox-open {
     height: 42px;
   }
 }
+
+
+/* ---------- 상단 메뉴 드롭다운 ---------- */
+.site-nav > .nav-dropdown {
+  position: relative;
+}
+
+.site-nav .nav-dropdown-row {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav .nav-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.site-nav .nav-chevron {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.site-nav .nav-submenu-toggle {
+  display: none;
+}
+
+.site-nav .nav-submenu {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  top: calc(100% - 2px);
+  left: 0;
+  min-width: 180px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(12, 22, 179, 0.16);
+}
+
+.site-nav .nav-dropdown:hover .nav-submenu,
+.site-nav .nav-dropdown:focus-within .nav-submenu {
+  display: grid;
+}
+
+.site-nav .nav-submenu a {
+  display: block;
+  border-radius: 8px;
+}
+
+.site-nav .nav-submenu a:hover,
+.site-nav .nav-submenu a:focus-visible {
+  background: var(--soft-navy);
+}
+
+main > .section[id],
+#director {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 1080px) {
+  .site-nav .nav-dropdown {
+    width: 100%;
+  }
+
+  .site-nav .nav-dropdown-row {
+    width: 100%;
+    border-bottom: 1px solid #DDE3D8;
+  }
+
+  .site-nav .nav-dropdown-row > .nav-top-link {
+    flex: 1;
+    border: 0;
+  }
+
+  .site-nav .nav-dropdown-row > .nav-submenu-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 0;
+    background: transparent;
+    color: var(--navy-dark);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .site-nav .nav-submenu-toggle span {
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+
+  .site-nav .nav-dropdown.is-open .nav-submenu-toggle span {
+    transform: rotate(180deg);
+  }
+
+  .site-nav .nav-submenu {
+    position: static;
+    min-width: 0;
+    padding: 4px 0 8px 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .site-nav .nav-dropdown.is-open .nav-submenu {
+    display: grid;
+  }
+
+  .site-nav .nav-submenu a {
+    padding: 11px 10px;
+    border-bottom: 0;
+  }
+
+  .site-nav > .nav-top-link {
+    width: 100%;
+  }
+
+  main > .section[id],
+  #director {
+    scroll-margin-top: 76px;
+  }
+}
