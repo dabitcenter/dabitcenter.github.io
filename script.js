@@ -42,7 +42,7 @@
       setNavOpen(!siteNav.classList.contains('open'));
     });
 
-    $$('a', siteNav).forEach(function (link) {
+    $('a', siteNav).forEach(function (link) {
       link.addEventListener('click', function () {
         setNavOpen(false);
       });
@@ -52,6 +52,37 @@
       if (e.key === 'Escape') setNavOpen(false);
     });
   }
+
+  var primaryNavLinks = siteNav ? $('a[data-section]', siteNav) : [];
+  var primaryNavSections = primaryNavLinks.map(function (link) {
+    return document.getElementById(link.getAttribute('data-section'));
+  }).filter(Boolean);
+
+  function updatePrimaryNav() {
+    if (!primaryNavLinks.length || !primaryNavSections.length) return;
+    var threshold = window.innerWidth <= 1080 ? 76 : 92;
+    var activeIndex = 0;
+    primaryNavSections.forEach(function (section, index) {
+      if (section.getBoundingClientRect().top <= threshold) activeIndex = index;
+    });
+    primaryNavLinks.forEach(function (link, index) {
+      if (index === activeIndex) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  var primaryNavTicking = false;
+  window.addEventListener('scroll', function () {
+    if (primaryNavTicking) return;
+    primaryNavTicking = true;
+    window.requestAnimationFrame(function () {
+      updatePrimaryNav();
+      primaryNavTicking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updatePrimaryNav);
+  window.addEventListener('hashchange', updatePrimaryNav);
+  updatePrimaryNav();
 
   /* ------------------------------------------------------------
      보호자 고민 카드 → 해당 프로그램으로 부드럽게 이동
