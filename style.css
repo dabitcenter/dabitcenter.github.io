@@ -1,6 +1,6 @@
 /* ============================================================
    다빛언어인지심리연구소 홈페이지 스타일
-   브랜드 컬러: Deep Navy #233F60 · Warm Orange #233F60 · Warm Yellow #B69A69
+   브랜드 컬러: Primary #233F60 · Secondary #6F91B2 · Gold #B69A69
    ============================================================ */
 
 :root {
@@ -195,7 +195,7 @@ article[id],
 }
 
 .btn-kakao {
-  background: var(--yellow);
+  background: #EAE5DC;
   color: #343A40;
   border-color: #B69A69;
 }
@@ -205,7 +205,7 @@ article[id],
 }
 
 .btn-kakao:hover {
-  background: #B69A69;
+  background: #EAE5DC;
   transform: translateY(-1px);
   box-shadow: 0 10px 22px -10px rgba(182, 154, 105, 0.7);
 }
@@ -442,7 +442,7 @@ article[id],
 }
 
 .dot-triple i:nth-child(2) {
-  background: var(--yellow);
+  background: #EAE5DC;
 }
 
 .dot-triple i:nth-child(3) {
@@ -1089,7 +1089,7 @@ article[id],
 }
 
 .program-help .dot-triple i:nth-child(2) {
-  background: var(--yellow);
+  background: #EAE5DC;
 }
 
 .program-help .dot-triple i:nth-child(3) {
@@ -1123,7 +1123,7 @@ article[id],
 }
 
 .program-help .btn:hover {
-  background: var(--yellow);
+  background: #EAE5DC;
   color: #343A40;
   border-color: #B69A69;
   transform: translateY(-1px);
@@ -2078,7 +2078,7 @@ article[id],
   margin: 10px 0 0;
   padding: 9px 11px;
   border-radius: 10px;
-  background: #B69A69;
+  background: #EAE5DC;
   border: 1px solid #D5D0C5;
   font-size: 13px;
   font-weight: 600;
@@ -2139,7 +2139,7 @@ article[id],
 }
 
 .callout-important {
-  background: #B69A69;
+  background: #EAE5DC;
   border: 1px solid #D5D0C5;
   color: #343A40;
 }
@@ -2162,7 +2162,7 @@ article[id],
 }
 
 .callout-important .callout-badge {
-  background: var(--yellow);
+  background: #EAE5DC;
   color: #343A40;
 }
 
@@ -2882,7 +2882,7 @@ body.lightbox-open {
   margin-bottom: 8px;
   padding-left: 4px;
   border-radius: 50%;
-  background: var(--yellow);
+  background: #EAE5DC;
   color: #233F60;
   display: grid;
   place-items: center;
@@ -3507,7 +3507,7 @@ body.lightbox-open {
   }
 
   .mb-kakao {
-    background: var(--yellow);
+    background: #EAE5DC;
     color: #343A40;
     border-color: #B69A69;
   }
@@ -4215,3 +4215,9 @@ body { background: var(--color-background); color: var(--color-text); }
   .program-grid { gap: 0; }
   .program-card { padding: 24px 0; }
 }
+
+.section-kicker { color: var(--color-primary); }
+.badge-icon { color: #FFFFFF; }
+.callout-badge { background: #EAE5DC; color: #343A40; }
+.mb-kakao { background: var(--color-primary); color: #FFFFFF; border-color: var(--color-primary); }
+.mb-kakao svg { color: #FFFFFF; }
