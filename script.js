@@ -42,7 +42,7 @@
       setNavOpen(!siteNav.classList.contains('open'));
     });
 
-    $('a', siteNav).forEach(function (link) {
+    $$('a', siteNav).forEach(function (link) {
       link.addEventListener('click', function () {
         setNavOpen(false);
       });
@@ -53,7 +53,7 @@
     });
   }
 
-  var primaryNavLinks = siteNav ? $('a[data-section]', siteNav) : [];
+  var primaryNavLinks = siteNav ? $$('a[data-section]', siteNav) : [];
   var primaryNavSections = primaryNavLinks.map(function (link) {
     return document.getElementById(link.getAttribute('data-section'));
   }).filter(Boolean);
