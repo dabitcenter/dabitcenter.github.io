@@ -22,16 +22,26 @@
   );
 
   /* ------------------------------------------------------------
-     모바일 메뉴
+     모바일 메뉴와 드롭다운
   ------------------------------------------------------------ */
   var navToggle = $('#navToggle');
   var siteNav = $('#siteNav');
+  var dropdownToggles = $$('.nav-submenu-toggle');
+
+  function closeDropdowns() {
+    $$('.nav-dropdown').forEach(function (dropdown) {
+      dropdown.classList.remove('is-open');
+      var toggle = $('.nav-submenu-toggle', dropdown);
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   function setNavOpen(open) {
     if (!navToggle || !siteNav) return;
     siteNav.classList.toggle('open', open);
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (!open) closeDropdowns();
   }
 
   var brandLink = $('.brand');
@@ -40,6 +50,16 @@
   if (navToggle && siteNav) {
     navToggle.addEventListener('click', function () {
       setNavOpen(!siteNav.classList.contains('open'));
+    });
+
+    dropdownToggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var dropdown = toggle.closest('.nav-dropdown');
+        var willOpen = !dropdown.classList.contains('is-open');
+        closeDropdowns();
+        dropdown.classList.toggle('is-open', willOpen);
+        toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
     });
 
     $$('a', siteNav).forEach(function (link) {
