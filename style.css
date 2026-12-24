@@ -4074,6 +4074,10 @@ main > .section[id],
 }
 
 @media (max-width: 1080px) {
+  .site-nav .nav-top-link .nav-chevron {
+    display: none;
+  }
+
   .site-nav .nav-dropdown {
     width: 100%;
   }
