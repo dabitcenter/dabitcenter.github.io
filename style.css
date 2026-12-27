@@ -4434,6 +4434,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .hero-eyebrow {
+  max-width: 100%;
   margin: 0 0 20px;
   padding: 8px 14px;
   border: 0;
@@ -4477,6 +4478,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (max-width: 720px) {
+  .hero-eyebrow {
+    font-size: 13px;
+    white-space: normal;
+  }
+
   .hero-title {
     margin-bottom: 24px;
     font-size: 30px;
