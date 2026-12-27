@@ -4323,7 +4323,7 @@ body { background: var(--color-background); color: var(--color-text); }
     font-size: 16px;
   }
 
-  .site-nav .nav-submenu-programs {
+  .site-nav .nav-dropdown-programs .nav-submenu-programs {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     width: auto;
