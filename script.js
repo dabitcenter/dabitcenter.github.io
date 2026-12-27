@@ -62,8 +62,24 @@
       });
     });
 
-    $$('a', siteNav).forEach(function (link) {
+    $('a', siteNav).forEach(function (link) {
       link.addEventListener('click', function () {
+        var hash = link.getAttribute('href');
+        var target = hash && hash.charAt(0) === '#' ? document.getElementById(hash.slice(1)) : null;
+        if (target) {
+          var testItem = target.matches('.test-item') ? target : target.closest('.test-item');
+          var testButton = testItem ? $('.test-toggle', testItem) : null;
+          if (testButton) setTestOpen(testButton, true);
+
+          var voucherButton = target.matches('.voucher-toggle') ? target : null;
+          if (voucherButton) {
+            var voucherItem = voucherButton.closest('.voucher-badge');
+            if (voucherItem) {
+              voucherItem.classList.add('open');
+              voucherButton.setAttribute('aria-expanded', 'true');
+            }
+          }
+        }
         setNavOpen(false);
       });
     });
