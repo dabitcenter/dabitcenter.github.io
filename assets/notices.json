@@ -58,7 +58,8 @@
     "eventEndDate": null,
     "icon": "calendar",
     "isPublished": true,
-    "isPinned": false
+    "isPinned": false,
+    "detailTitle": "2027 천안·아산 아동·청소년 심리지원 바우처 모집 안내"
   },
   {
     "id": "cheonan-education-card-provider",
@@ -87,7 +88,8 @@
     "eventEndDate": null,
     "icon": "certificate",
     "isPublished": true,
-    "isPinned": false
+    "isPinned": false,
+    "detailTitle": "충청남도천안교육지원청 치료지원(디딤카드) 제공기관 선정 안내"
   },
   {
     "id": "assessment-opening-event-2026",
@@ -135,6 +137,7 @@
     "eventEndDate": "2026-12-31",
     "icon": "assessment",
     "isPublished": true,
-    "isPinned": false
+    "isPinned": false,
+    "detailTitle": "다빛언어인지심리연구소 검사비 할인 이벤트"
   }
 ]
