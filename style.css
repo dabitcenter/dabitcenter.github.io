@@ -4,12 +4,12 @@
    ============================================================ */
 
 :root {
-  --color-primary: #233F60;
+  --color-primary: #233E68;
   --color-secondary: #6F91B2;
-  --color-background: #F7F8FA;
+  --color-background: #FFFFFF;
   --color-beige: #EAE5DC;
-  --color-gold: #B69A69;
-  --color-text: #343A40;
+  --color-gold: #F5B700;
+  --color-text: #454545;
   --navy: var(--color-primary);
   --green: var(--color-secondary);
   --green-soft: var(--color-beige);
@@ -4379,5 +4379,117 @@ body { background: var(--color-background); color: var(--color-text); }
   .nav-pending {
     padding: 1px 4px;
     font-size: 9px;
+  }
+}
+
+
+/* ---------- 메인 문구와 공통 타이포그래피 ---------- */
+:root {
+  --navy: #233E68;
+  --navy-dark: #233E68;
+  --navy-deep: #233E68;
+  --orange: #E65A00;
+  --orange-ink: #E65A00;
+  --yellow: #F5B700;
+  --bg: #FFFFFF;
+  --text: #454545;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, li, a, button, input, select, textarea {
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR",
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+body {
+  background: #FFFFFF;
+  color: #454545;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6,
+.section-title, .hero-title, .program-title {
+  font-weight: 700;
+}
+
+.section-kicker, .block-title, .program-lead, .sub-title,
+.concern-title, .test-name, .voucher-name {
+  font-weight: 600;
+}
+
+.site-nav a,
+.site-nav .nav-disabled.nav-top-link,
+.site-nav .nav-submenu-disabled {
+  font-weight: 500;
+}
+
+.btn, .mb-btn, .mobile-nav-actions a, .nav-toggle,
+.nav-submenu-toggle, .faq-q, .test-toggle, .voucher-toggle {
+  font-weight: 600;
+}
+
+.hero {
+  background: #F4F6FA;
+}
+
+.hero-eyebrow {
+  margin: 0 0 20px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFF1E5;
+  color: #C54C00;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  max-width: 680px;
+  color: #233E68;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.hero-title-accent {
+  color: #E65A00;
+}
+
+.hero-lead {
+  margin: 0 0 24px;
+  color: #454545;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.hero-desktop-break {
+  display: block;
+}
+
+.hero-cta .btn {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .hero-title {
+    margin-bottom: 24px;
+    font-size: 30px;
+    line-height: 1.4;
+  }
+
+  .hero-desktop-break,
+  .hero-lead-break {
+    display: none;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    line-height: 1.8;
   }
 }
