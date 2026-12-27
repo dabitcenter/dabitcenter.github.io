@@ -43,30 +43,87 @@
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
-        <div class="nav-dropdown">
+        <span class="nav-disabled nav-top-link" aria-disabled="true">공지사항 <span class="nav-pending">준비 중</span></span>
+
+        <div class="nav-dropdown nav-dropdown-about">
           <div class="nav-dropdown-row">
-            <a class="nav-top-link" href="#director" data-section="director">센터 소개 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
-            <button class="nav-submenu-toggle" type="button" aria-label="센터 소개 하위 메뉴" aria-expanded="false" aria-controls="navAboutSubmenu"><span aria-hidden="true">⌄</span></button>
+            <a class="nav-top-link" href="#director" data-section="director">센터소개 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
+            <button class="nav-submenu-toggle" type="button" aria-label="센터소개 하위 메뉴" aria-expanded="false" aria-controls="navAboutSubmenu"><span aria-hidden="true">⌄</span></button>
           </div>
-          <div class="nav-submenu" id="navAboutSubmenu" aria-label="센터 소개 하위 메뉴">
+          <div class="nav-submenu" id="navAboutSubmenu" aria-label="센터소개 하위 메뉴">
+            <span class="nav-submenu-disabled" aria-disabled="true">인사말 <span class="nav-pending">준비 중</span></span>
             <a href="#director">전문가 소개</a>
-            <a href="#faq">자주 묻는 질문</a>
+            <a href="#visit">센터 둘러보기</a>
+            <a href="#contact">오시는 길</a>
           </div>
         </div>
-        <div class="nav-dropdown">
+
+        <div class="nav-dropdown nav-dropdown-programs">
           <div class="nav-dropdown-row">
             <a class="nav-top-link" href="#programs" data-section="programs">프로그램 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
             <button class="nav-submenu-toggle" type="button" aria-label="프로그램 하위 메뉴" aria-expanded="false" aria-controls="navProgramsSubmenu"><span aria-hidden="true">⌄</span></button>
           </div>
-          <div class="nav-submenu" id="navProgramsSubmenu" aria-label="프로그램 하위 메뉴">
-            <a href="#programs">프로그램 안내</a>
-            <a href="#concerns">보호자 고민</a>
-            <a href="#finder">30초 맞춤 찾기</a>
+          <div class="nav-submenu nav-submenu-programs" id="navProgramsSubmenu" aria-label="프로그램 하위 메뉴">
+            <div class="nav-submenu-group" role="group" aria-label="기본 프로그램">
+              <p class="nav-submenu-group-title">기본 프로그램</p>
+              <a href="#program-language">언어치료</a>
+              <a href="#program-cognitive">인지치료</a>
+              <a href="#program-play">놀이치료</a>
+              <span class="nav-submenu-disabled" aria-disabled="true">미술치료 <span class="nav-pending">준비 중</span></span>
+              <a href="#program-sensory">감각통합치료</a>
+            </div>
+            <div class="nav-submenu-group" role="group" aria-label="특화프로그램">
+              <p class="nav-submenu-group-title">특화프로그램</p>
+              <a href="#program-play">사회성 프로그램</a>
+              <a href="#program-literacy">난독(읽기학습)</a>
+              <a href="#program-fie">FIE 이스라엘 인지치료</a>
+              <a href="#program-cognitive">전산화 인지치료</a>
+            </div>
           </div>
         </div>
-        <a class="nav-top-link" href="#tests" data-section="tests">검사 안내</a>
-        <a class="nav-top-link" href="#voucher" data-section="voucher">바우처</a>
-        <a class="nav-top-link" href="#contact" data-section="contact">오시는 길</a>
+
+        <div class="nav-dropdown nav-dropdown-tests">
+          <div class="nav-dropdown-row">
+            <a class="nav-top-link" href="#tests" data-section="tests">검사안내 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
+            <button class="nav-submenu-toggle" type="button" aria-label="검사안내 하위 메뉴" aria-expanded="false" aria-controls="navTestsSubmenu"><span aria-hidden="true">⌄</span></button>
+          </div>
+          <div class="nav-submenu" id="navTestsSubmenu" aria-label="검사안내 하위 메뉴">
+            <a href="#test-language">언어평가</a>
+            <span class="nav-submenu-disabled" aria-disabled="true">발달평가 <span class="nav-pending">준비 중</span></span>
+            <a href="#test-wisc">지능검사</a>
+            <a href="#test-emotion">정서·행동검사</a>
+            <span class="nav-submenu-disabled" aria-disabled="true">심리검사 <span class="nav-pending">준비 중</span></span>
+            <a href="#test-tci">TCI 기질 및 성격검사</a>
+            <a href="#test-comprehensive">종합심리검사</a>
+            <a href="#test-mi">다중지능검사</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown nav-dropdown-voucher">
+          <div class="nav-dropdown-row">
+            <a class="nav-top-link" href="#voucher" data-section="voucher">바우처 사업 안내 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
+            <button class="nav-submenu-toggle" type="button" aria-label="바우처 사업 안내 하위 메뉴" aria-expanded="false" aria-controls="navVoucherSubmenu"><span aria-hidden="true">⌄</span></button>
+          </div>
+          <div class="nav-submenu" id="navVoucherSubmenu" aria-label="바우처 사업 안내 하위 메뉴">
+            <a href="#voucherToggle2">아동·청소년 심리지원</a>
+            <a href="#voucherToggle1">장애아동 가족 심리지원</a>
+            <a href="#voucherToggle3">교육청 치료지원(디딤카드)</a>
+            <span class="nav-submenu-disabled" aria-disabled="true">기타 연계서비스 <span class="nav-pending">준비 중</span></span>
+          </div>
+        </div>
+
+        <div class="nav-dropdown nav-dropdown-use">
+          <div class="nav-dropdown-row">
+            <a class="nav-top-link" href="#visit" data-section="visit">이용안내 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
+            <button class="nav-submenu-toggle" type="button" aria-label="이용안내 하위 메뉴" aria-expanded="false" aria-controls="navUseSubmenu"><span aria-hidden="true">⌄</span></button>
+          </div>
+          <div class="nav-submenu" id="navUseSubmenu" aria-label="이용안내 하위 메뉴">
+            <a href="#visit">이용절차</a>
+            <a href="#contact">상담문의</a>
+            <a href="#faq">자주 묻는 질문</a>
+          </div>
+        </div>
+
         <div class="mobile-nav-actions">
           <a class="btn btn-call" href="tel:041-561-9970">전화 상담</a>
           <a class="btn btn-kakao" href="https://pf.kakao.com/_wxaxiWX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
