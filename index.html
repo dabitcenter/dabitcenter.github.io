@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="assets/dabit-logo.jpg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="style.css?v=20261227-hero" />
+  <link rel="stylesheet" href="style.css?v=20261227-news" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -43,8 +43,6 @@
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
-        <span class="nav-disabled nav-top-link" aria-disabled="true">공지사항 <span class="nav-pending">준비 중</span></span>
-
         <div class="nav-dropdown nav-dropdown-about">
           <div class="nav-dropdown-row">
             <a class="nav-top-link" href="#director" data-section="director">센터소개 <span class="nav-chevron" aria-hidden="true">⌄</span></a>
@@ -121,6 +119,7 @@
             <a href="#visit">이용절차</a>
             <a href="#contact">상담문의</a>
             <a href="#faq">자주 묻는 질문</a>
+            <a href="#notices" data-show-notices>공지사항</a>
           </div>
         </div>
 
@@ -152,6 +151,10 @@
           <h1 class="hero-title" id="heroTitle">아이마다 다른 성장의 속도,<br class="hero-desktop-break" /> 모든 아이가 빛나는 <span class="hero-title-accent">다빛.</span></h1>
           <p class="hero-lead">아이의 작은 변화부터 새로운 가능성까지.<br class="hero-lead-break" />전문적인 평가와 맞춤형 치료로 함께합니다.</p>
           <div class="hero-cta">
+            <a class="btn btn-primary btn-lg hero-phone-btn" href="tel:0415619970" aria-label="전화하기 041-561-9970">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h3l1.5 4-2 1.5a14.5 14.5 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10 19 5 14 4 5.5c0-1.1.9-2 2-2z"/></svg>
+              <span>전화하기</span><span class="hero-phone-number">041-561-9970</span>
+            </a>
             <a class="btn btn-primary btn-lg" href="#contact">상담하기</a>
             <a class="btn btn-outline btn-lg" href="#programs">프로그램 보기</a>
           </div>
@@ -165,56 +168,26 @@
       </div>
     </section>
 
-    <!-- ============ 보호자 고민별 안내 ============ -->
-    <section class="section section-soft" id="concerns" aria-labelledby="concernsTitle">
+    <!-- ============ 다빛소식 ============ -->
+    <section class="section news-section" id="news" aria-labelledby="newsTitle">
       <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">보호자 고민별 안내</p>
-          <h2 class="section-title" id="concernsTitle">어떤 고민이 있으신가요?</h2>
-          <p class="section-lead">보호자가 느끼는 고민과 가까운 카드를 눌러 보세요. 관련 프로그램 안내로 부드럽게 이동합니다.</p>
+        <div class="news-heading">
+          <div class="news-heading-copy">
+            <p class="news-eyebrow">DABIT NEWS</p>
+            <h2 class="section-title" id="newsTitle">다빛소식</h2>
+            <p class="section-lead">다빛의 새로운 소식과 지원사업을 안내드립니다.</p>
+          </div>
+          <button class="news-more" id="newsMore" type="button" aria-controls="notices">더보기 <span aria-hidden="true">→</span></button>
         </div>
-
-        <div class="concern-grid">
-          <button class="concern-card" type="button" data-target="#program-language">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span>
-            <span class="concern-title">말이 늦거나 표현이 어려워요</span>
-            <span class="concern-link">언어치료 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-language">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span>
-            <span class="concern-title">발음이나 의사소통이 걱정돼요</span>
-            <span class="concern-link">언어치료 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-literacy">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4.5 5v12.5c3-.5 5.5 0 7.5 1.5 2-1.5 4.5-2 7.5-1.5V5c-3-.5-5.5 0-7.5 1.5z"/><path d="M12 6.5V19"/></svg></span>
-            <span class="concern-title">읽기와 학습의 기초를 돕고 싶어요</span>
-            <span class="concern-link">난독·읽기 학습 지원 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-cognitive">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 9.5h5v5h-5z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
-            <span class="concern-title">집중력이나 기억력이 궁금해요</span>
-            <span class="concern-link">전산화 인지치료(아이점프) / FIE <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-eval">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4.2 4.2 0 0 1 7-3 4.2 4.2 0 0 1 7 3c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h2.2l1.2-2.3 1.4 4 1.1-1.7h1.8"/></svg></span>
-            <span class="concern-title">아이의 기질·정서 상태를 알고 싶어요</span>
-            <span class="concern-link">발달·심리평가 / 심리·놀이치료 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-play">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="10" r="2.4"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5M14.5 14.4c2.6-.5 4.7.9 5.4 3.6"/></svg></span>
-            <span class="concern-title">또래 관계와 사회성이 걱정돼요</span>
-            <span class="concern-link">심리·놀이치료 및 사회성 그룹 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#program-sensory">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg></span>
-            <span class="concern-title">소리나 촉감 등 감각에 예민해요</span>
-            <span class="concern-link">감각통합 지원 <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="concern-card" type="button" data-target="#tests" data-highlight-row="#test-adult">
-            <span class="concern-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
-            <span class="concern-title">성인 심리검사와 상담이 필요해요</span>
-            <span class="concern-link">성인 심리검사 안내 <span aria-hidden="true">→</span></span>
-          </button>
+        <div class="news-grid" id="newsCards" aria-live="polite">
+          <p class="news-loading">소식을 불러오고 있습니다.</p>
+        </div>
+        <div class="notice-list-panel" id="notices" hidden aria-labelledby="noticesTitle">
+          <div class="notice-list-heading">
+            <h3 id="noticesTitle">공지사항</h3>
+            <button class="notice-list-close" type="button" id="noticeListClose">목록 닫기</button>
+          </div>
+          <div class="notice-list" id="noticeList" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -1148,6 +1121,18 @@
       <figcaption class="lightbox-caption" id="spaceLightboxCaption"></figcaption>
     </figure>
   </div>
+
+  <dialog class="notice-dialog" id="noticeDialog" aria-labelledby="noticeDialogTitle">
+    <div class="notice-dialog-inner">
+      <button class="notice-dialog-x" type="button" data-close-notice aria-label="공지 닫기">×</button>
+      <div class="notice-dialog-content" id="noticeDialogContent"></div>
+      <div class="notice-dialog-actions">
+        <a class="btn btn-primary btn-sm" href="tel:0415619970">전화 문의</a>
+        <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_wxaxiWX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <button class="btn btn-outline btn-sm" type="button" data-close-notice>닫기</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 <script type="application/ld+json">
