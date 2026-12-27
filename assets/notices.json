@@ -59,7 +59,9 @@
     "icon": "calendar",
     "isPublished": true,
     "isPinned": false,
-    "detailTitle": "2027 천안·아산 아동·청소년 심리지원 바우처 모집 안내"
+    "detailTitle": "2027 천안·아산 아동·청소년 심리지원 바우처 모집 안내",
+    "image": "assets/news-voucher.webp",
+    "imageAlt": "일정 노트와 연필이 놓인 책상, 바우처 모집 일정을 준비하는 장면"
   },
   {
     "id": "cheonan-education-card-provider",
@@ -89,7 +91,9 @@
     "icon": "certificate",
     "isPublished": true,
     "isPinned": false,
-    "detailTitle": "충청남도천안교육지원청 치료지원(디딤카드) 제공기관 선정 안내"
+    "detailTitle": "충청남도천안교육지원청 치료지원(디딤카드) 제공기관 선정 안내",
+    "image": "assets/news-didim-card.webp",
+    "imageAlt": "책과 화분, 나무 교구가 놓인 책상, 디딤카드 안내를 위한 상담 공간"
   },
   {
     "id": "assessment-opening-event-2026",
@@ -138,6 +142,8 @@
     "icon": "assessment",
     "isPublished": true,
     "isPinned": false,
-    "detailTitle": "다빛언어인지심리연구소 검사비 할인 이벤트"
+    "detailTitle": "다빛언어인지심리연구소 검사비 할인 이벤트",
+    "image": "assets/news-assessment.webp",
+    "imageAlt": "여러 가지 나무 교구가 놓인 책상, 발달 및 심리평가를 위한 교구"
   }
 ]

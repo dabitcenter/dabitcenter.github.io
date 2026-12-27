@@ -884,6 +884,15 @@
     } else {
       button.className = 'news-card';
       button.dataset.category = notice.category;
+      var image = document.createElement('img');
+      image.className = 'news-card-image';
+      image.src = notice.image;
+      image.alt = notice.imageAlt || notice.title;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+
+      var cardContent = document.createElement('span');
+      cardContent.className = 'news-card-content';
       var top = document.createElement('span');
       top.className = 'news-card-top';
       var icon = document.createElement('span');
@@ -915,10 +924,12 @@
       more.className = 'news-card-more';
       more.textContent = '자세히 보기 →';
       top.setAttribute('aria-hidden', 'true');
-      button.appendChild(top);
-      button.appendChild(heading);
-      button.appendChild(summary);
-      button.appendChild(more);
+      cardContent.appendChild(top);
+      cardContent.appendChild(heading);
+      cardContent.appendChild(summary);
+      cardContent.appendChild(more);
+      button.appendChild(image);
+      button.appendChild(cardContent);
     }
     button.addEventListener('click', function () {
       openNoticeDialog(notice, button);
