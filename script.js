@@ -64,6 +64,7 @@
 
     $('a', siteNav).forEach(function (link) {
       link.addEventListener('click', function () {
+        if (link.hasAttribute('data-show-notices')) revealNoticeList();
         var hash = link.getAttribute('href');
         var target = hash && hash.charAt(0) === '#' ? document.getElementById(hash.slice(1)) : null;
         if (target) {
@@ -783,5 +784,272 @@
       if (e.key === 'Escape') closeSpaceLightbox();
     });
   }
+
+
+  /* ------------------------------------------------------------
+     다빛소식 및 공지 데이터
+     assets/notices.json을 카드, 전체 목록, 상세 팝업이 함께 사용합니다.
+  ------------------------------------------------------------ */
+  var noticeData = [];
+  var noticeDialog = $('#noticeDialog');
+  var noticeDialogContent = $('#noticeDialogContent');
+  var noticeCards = $('#newsCards');
+  var noticeList = $('#noticeList');
+  var noticeListPanel = $('#notices');
+  var lastNoticeTrigger = null;
+
+  var noticeIconPaths = {
+    calendar: [
+      'M7 3.5v3M17 3.5v3M4.5 9h15',
+      'M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5z'
+    ],
+    certificate: [
+      'M6 3.5h9l3 3V15H6zM15 3.5V7h3',
+      'M10.5 11a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9 15.2l-.8 3.3 2.3-1.1 2.3 1.1-.8-3.3'
+    ],
+    assessment: [
+      'M6 4h12a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4z',
+      'M8 8h8M8 11.5h4M8 15l1.7 1.7L16 10.5'
+    ]
+  };
+
+  function createNoticeIcon(name) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '28');
+    svg.setAttribute('height', '28');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.7');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    (noticeIconPaths[name] || noticeIconPaths.assessment).forEach(function (pathData) {
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', pathData);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function currentKoreaDate() {
+    var parts = new Intl.DateTimeFormat('en', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+    var values = {};
+    parts.forEach(function (part) {
+      if (part.type !== 'literal') values[part.type] = part.value;
+    });
+    return values.year + '-' + values.month + '-' + values.day;
+  }
+
+  function isNoticeEnded(notice) {
+    return !!(notice.eventEndDate && currentKoreaDate() > notice.eventEndDate);
+  }
+
+  function sortedPublishedNotices() {
+    return noticeData.filter(function (notice) {
+      return notice && notice.isPublished === true;
+    }).slice().sort(function (a, b) {
+      if (!!a.isPinned !== !!b.isPinned) return a.isPinned ? -1 : 1;
+      var aDate = Date.parse(a.publishedAt || '') || 0;
+      var bDate = Date.parse(b.publishedAt || '') || 0;
+      return bDate - aDate;
+    });
+  }
+
+  function makeNoticeCard(notice, listMode) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.noticeId = notice.id;
+    if (listMode) {
+      button.className = 'notice-list-row';
+      var category = document.createElement('span');
+      category.className = 'news-category' + (isNoticeEnded(notice) ? ' news-status-ended' : '');
+      category.textContent = isNoticeEnded(notice) ? '종료' : notice.category;
+      var title = document.createElement('span');
+      title.className = 'notice-list-row-title';
+      title.textContent = notice.title;
+      button.appendChild(category);
+      button.appendChild(title);
+      if (notice.publishedAt) {
+        var date = document.createElement('span');
+        date.className = 'notice-list-date';
+        date.textContent = notice.publishedAt.replace(/-/g, '.');
+        button.appendChild(date);
+      }
+    } else {
+      button.className = 'news-card';
+      button.dataset.category = notice.category;
+      var top = document.createElement('span');
+      top.className = 'news-card-top';
+      var icon = document.createElement('span');
+      icon.className = 'news-icon';
+      icon.appendChild(createNoticeIcon(notice.icon));
+      var badge = document.createElement('span');
+      badge.className = 'news-category';
+      badge.textContent = notice.category;
+      top.appendChild(icon);
+      top.appendChild(badge);
+      if (isNoticeEnded(notice)) {
+        var ended = document.createElement('span');
+        ended.className = 'news-category news-status-ended';
+        ended.textContent = '종료';
+        top.appendChild(ended);
+      }
+      var heading = document.createElement('span');
+      heading.className = 'news-card-title';
+      heading.textContent = notice.title;
+      var summary = document.createElement('span');
+      summary.className = 'news-card-summary';
+      (Array.isArray(notice.summary) ? notice.summary : [notice.summary]).forEach(function (line) {
+        if (!line) return;
+        var p = document.createElement('p');
+        p.textContent = line;
+        summary.appendChild(p);
+      });
+      var more = document.createElement('span');
+      more.className = 'news-card-more';
+      more.textContent = '자세히 보기 →';
+      top.setAttribute('aria-hidden', 'true');
+      button.appendChild(top);
+      button.appendChild(heading);
+      button.appendChild(summary);
+      button.appendChild(more);
+    }
+    button.addEventListener('click', function () {
+      openNoticeDialog(notice, button);
+    });
+    return button;
+  }
+
+  function renderNoticeViews() {
+    if (!noticeCards || !noticeList) return;
+    var sorted = sortedPublishedNotices();
+    noticeCards.textContent = '';
+    noticeList.textContent = '';
+    if (!sorted.length) {
+      var error = document.createElement('p');
+      error.className = 'news-error';
+      error.textContent = '현재 등록된 공지사항이 없습니다.';
+      noticeCards.appendChild(error);
+      noticeList.appendChild(error.cloneNode(true));
+      return;
+    }
+    sorted.slice(0, 3).forEach(function (notice) {
+      noticeCards.appendChild(makeNoticeCard(notice, false));
+    });
+    sorted.forEach(function (notice) {
+      noticeList.appendChild(makeNoticeCard(notice, true));
+    });
+  }
+
+  function revealNoticeList() {
+    if (!noticeListPanel) return;
+    noticeListPanel.hidden = false;
+    if (newsMore) newsMore.setAttribute('aria-expanded', 'true');
+    noticeListPanel.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  }
+
+  var newsMore = $('#newsMore');
+  if (newsMore) newsMore.addEventListener('click', revealNoticeList);
+  var noticeListClose = $('#noticeListClose');
+  if (noticeListClose) {
+    noticeListClose.addEventListener('click', function () {
+      if (noticeListPanel) noticeListPanel.hidden = true;
+      if (newsMore) newsMore.setAttribute('aria-expanded', 'false');
+      if ($('#news')) $('#news').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  function appendNoticeBodyBlock(container, block) {
+    if (block.type === 'heading') {
+      var heading = document.createElement('h3');
+      heading.textContent = block.text || '';
+      container.appendChild(heading);
+    } else if (block.type === 'list') {
+      var list = document.createElement('ul');
+      (block.items || []).forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      container.appendChild(list);
+    } else {
+      var paragraph = document.createElement('p');
+      paragraph.textContent = block.text || '';
+      container.appendChild(paragraph);
+    }
+  }
+
+  function openNoticeDialog(notice, trigger) {
+    if (!noticeDialog || !noticeDialogContent || typeof noticeDialog.showModal !== 'function') return;
+    noticeDialogContent.textContent = '';
+    var category = document.createElement('p');
+    category.className = 'notice-dialog-category';
+    category.textContent = isNoticeEnded(notice) ? notice.category + ' · 종료' : notice.category;
+    var title = document.createElement('h2');
+    title.className = 'notice-dialog-title';
+    title.id = 'noticeDialogTitle';
+    title.textContent = notice.detailTitle || notice.title;
+    var body = document.createElement('div');
+    body.className = 'notice-dialog-body';
+    (notice.body || []).forEach(function (block) {
+      appendNoticeBodyBlock(body, block);
+    });
+    noticeDialogContent.appendChild(category);
+    noticeDialogContent.appendChild(title);
+    noticeDialogContent.appendChild(body);
+    lastNoticeTrigger = trigger;
+    noticeDialog.showModal();
+    document.body.classList.add('notice-dialog-open');
+    var closeButton = $('.notice-dialog-x', noticeDialog);
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeNoticeDialog() {
+    if (noticeDialog && noticeDialog.open) noticeDialog.close();
+  }
+
+  if (noticeDialog) {
+    $$('[data-close-notice]', noticeDialog).forEach(function (button) {
+      button.addEventListener('click', closeNoticeDialog);
+    });
+    noticeDialog.addEventListener('click', function (event) {
+      if (event.target === noticeDialog) closeNoticeDialog();
+    });
+    noticeDialog.addEventListener('close', function () {
+      document.body.classList.remove('notice-dialog-open');
+      if (lastNoticeTrigger && document.contains(lastNoticeTrigger)) lastNoticeTrigger.focus();
+      lastNoticeTrigger = null;
+    });
+  }
+
+  var noticeRequest = Array.isArray(window.DABIT_NOTICE_PREVIEW_DATA)
+    ? Promise.resolve(window.DABIT_NOTICE_PREVIEW_DATA)
+    : fetch('assets/notices.json', { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error('공지 데이터 요청 실패');
+      return response.json();
+    });
+
+  noticeRequest
+    .then(function (data) {
+      noticeData = Array.isArray(data) ? data : [];
+      renderNoticeViews();
+    })
+    .catch(function () {
+      if (!noticeCards) return;
+      noticeCards.textContent = '';
+      var error = document.createElement('p');
+      error.className = 'news-error';
+      error.textContent = '소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
+      noticeCards.appendChild(error);
+    });
 
 })();
