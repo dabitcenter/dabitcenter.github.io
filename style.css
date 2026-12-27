@@ -4499,3 +4499,470 @@ h1, h2, h3, h4, h5, h6,
     line-height: 1.8;
   }
 }
+
+
+/* ---------- 다빛소식, 공지 팝업, 메인 전화 버튼 ---------- */
+.hero-cta {
+  gap: 12px;
+}
+
+.hero-phone-btn {
+  gap: 9px;
+  background: #233E68;
+  border-color: #233E68;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+.hero-phone-btn:hover,
+.hero-phone-btn:focus-visible {
+  background: #1B3049;
+  border-color: #1B3049;
+  color: #FFFFFF;
+}
+
+.hero-phone-btn svg {
+  flex: none;
+  color: #FFFFFF;
+}
+
+.hero-phone-number {
+  padding-left: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.news-section {
+  background: #F7F5F0;
+}
+
+.news-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.news-heading-copy {
+  min-width: 0;
+}
+
+.news-eyebrow {
+  margin: 0 0 7px;
+  color: #E65A00;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.news-heading .section-title {
+  margin-bottom: 8px;
+  color: #233E68;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.news-heading .section-lead {
+  color: #454545;
+}
+
+.news-more,
+.notice-list-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #233E68;
+  border-radius: 8px;
+  background: transparent;
+  color: #233E68;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.news-more:hover,
+.notice-list-close:hover {
+  background: #FFFFFF;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 286px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid #E4E1DC;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #454545;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .16s ease, transform .16s ease;
+}
+
+.news-card:hover {
+  border-color: #6F91B2;
+  transform: translateY(-2px);
+}
+
+.news-card:focus-visible,
+.notice-list-row:focus-visible {
+  outline: 3px solid rgba(35, 62, 104, .4);
+  outline-offset: 3px;
+}
+
+.news-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.news-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: #233E68;
+}
+
+.news-card[data-category="모집"] .news-icon {
+  color: #E65A00;
+}
+
+.news-card[data-category="선정"] .news-icon {
+  color: #233E68;
+}
+
+.news-card[data-category="안내"] .news-icon {
+  color: #B18400;
+}
+
+.news-category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F4F6FA;
+  color: #233E68;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.news-status-ended {
+  background: #ECECEC;
+  color: #555D66;
+}
+
+.news-card-title {
+  display: block;
+  margin: 0 0 14px;
+  color: #233E68;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.news-card-summary {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 18px;
+  color: #454545;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.news-card-summary p {
+  margin: 0;
+}
+
+.news-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  color: #233E68;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.news-loading,
+.news-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #454545;
+}
+
+.notice-list-panel {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #D5D0C5;
+  scroll-margin-top: 96px;
+}
+
+.notice-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.notice-list-heading h3 {
+  margin: 0;
+  color: #233E68;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.notice-list {
+  display: grid;
+}
+
+.notice-list-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 17px 8px;
+  border: 0;
+  border-bottom: 1px solid #D5D0C5;
+  background: transparent;
+  color: #454545;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.notice-list-row-title {
+  color: #233E68;
+  font-weight: 600;
+}
+
+.notice-list-date {
+  color: #555D66;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.notice-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-width: 760px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #454545;
+}
+
+.notice-dialog::backdrop {
+  background: rgba(18, 30, 44, .58);
+}
+
+.notice-dialog-inner {
+  position: relative;
+  max-height: inherit;
+  overflow-y: auto;
+  padding: 34px 32px 28px;
+  overscroll-behavior: contain;
+}
+
+.notice-dialog-x {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: -12px -10px 0 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #F4F6FA;
+  color: #233E68;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notice-dialog-content {
+  padding-top: 4px;
+}
+
+.notice-dialog-category {
+  display: inline-flex;
+  margin: 0 0 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #F4F6FA;
+  color: #233E68;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notice-dialog-title {
+  margin: 0 0 22px;
+  color: #233E68;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.notice-dialog-body {
+  color: #454545;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.notice-dialog-body p {
+  margin: 0 0 16px;
+}
+
+.notice-dialog-body h3 {
+  margin: 24px 0 8px;
+  color: #233E68;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.notice-dialog-body ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.notice-dialog-body li {
+  margin: 3px 0;
+}
+
+.notice-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #E4E1DC;
+}
+
+body.notice-dialog-open {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-phone-number {
+    display: none;
+  }
+
+  .news-heading {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .news-heading .section-title {
+    font-size: 26px;
+  }
+
+  .news-heading .section-lead {
+    font-size: 15px;
+  }
+
+  .news-more {
+    flex: none;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 14px;
+  }
+
+  .news-card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .notice-list-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .notice-list-row .notice-list-date {
+    grid-column: 2;
+  }
+
+  .notice-dialog-inner {
+    padding: 28px 20px 22px;
+  }
+
+  .notice-dialog-title {
+    font-size: 23px;
+  }
+
+  .notice-dialog-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notice-dialog-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .news-heading {
+    flex-wrap: wrap;
+  }
+
+  .news-heading-copy {
+    width: 100%;
+  }
+
+  .news-more {
+    margin-top: 0;
+  }
+
+  .hero-cta {
+    gap: 10px;
+  }
+
+  .hero-cta .btn {
+    min-width: 0;
+  }
+}
