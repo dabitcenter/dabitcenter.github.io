@@ -950,6 +950,7 @@
   function revealNoticeList() {
     if (!noticeListPanel) return;
     noticeListPanel.hidden = false;
+    if (newsMore) newsMore.setAttribute('aria-expanded', 'true');
     noticeListPanel.scrollIntoView({
       behavior: prefersReduced ? 'auto' : 'smooth',
       block: 'start'
@@ -962,6 +963,7 @@
   if (noticeListClose) {
     noticeListClose.addEventListener('click', function () {
       if (noticeListPanel) noticeListPanel.hidden = true;
+      if (newsMore) newsMore.setAttribute('aria-expanded', 'false');
       if ($('#news')) $('#news').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     });
   }
@@ -1029,11 +1031,14 @@
     });
   }
 
-  fetch('assets/notices.json', { cache: 'no-cache' })
-    .then(function (response) {
+  var noticeRequest = Array.isArray(window.DABIT_NOTICE_PREVIEW_DATA)
+    ? Promise.resolve(window.DABIT_NOTICE_PREVIEW_DATA)
+    : fetch('assets/notices.json', { cache: 'no-cache' }).then(function (response) {
       if (!response.ok) throw new Error('공지 데이터 요청 실패');
       return response.json();
-    })
+    });
+
+  noticeRequest
     .then(function (data) {
       noticeData = Array.isArray(data) ? data : [];
       renderNoticeViews();
