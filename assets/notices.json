@@ -1,0 +1,140 @@
+[
+  {
+    "id": "2027-voucher-recruitment",
+    "category": "모집",
+    "title": "2027 천안·아산 아동·청소년 심리지원 바우처 안내",
+    "summary": [
+      "천안: 1.4~1.13 (460명)",
+      "아산: 1.6~1.13 (220명)",
+      "소견서 상담 가능"
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "안녕하세요. 다빛언어인지심리연구소입니다."
+      },
+      {
+        "type": "paragraph",
+        "text": "2027년 천안시 및 아산시 아동·청소년 심리지원 바우처 모집 일정을 안내드립니다."
+      },
+      {
+        "type": "heading",
+        "text": "천안시 모집 안내"
+      },
+      {
+        "type": "list",
+        "items": [
+          "신청 기간: 2027년 1월 4일~1월 13일",
+          "모집 인원: 460명"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "아산시 모집 안내"
+      },
+      {
+        "type": "list",
+        "items": [
+          "신청 기간: 2027년 1월 6일~1월 13일",
+          "모집 인원: 220명"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "다빛언어인지심리연구소에서는 바우처 신청과 관련한 소견서 상담이 가능합니다."
+      },
+      {
+        "type": "paragraph",
+        "text": "신청 자격, 제출 서류 및 세부 사항은 해당 지자체의 공식 모집 공고를 확인해 주세요."
+      },
+      {
+        "type": "paragraph",
+        "text": "바우처 이용 및 소견서 관련 문의는 연구소로 연락해 주세요."
+      }
+    ],
+    "publishedAt": null,
+    "recruitmentStartDate": "2027-01-04",
+    "recruitmentEndDate": "2027-01-13",
+    "eventEndDate": null,
+    "icon": "calendar",
+    "isPublished": true,
+    "isPinned": false
+  },
+  {
+    "id": "cheonan-education-card-provider",
+    "category": "선정",
+    "title": "충청남도천안교육지원청 치료지원(디딤카드) 제공기관 선정",
+    "summary": [
+      "치료지원 바우처 이용 안내"
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "다빛언어인지심리연구소가 충청남도천안교육지원청 치료지원(디딤카드) 제공기관으로 선정되었습니다."
+      },
+      {
+        "type": "paragraph",
+        "text": "치료지원 대상 학생의 발달 특성과 개별적인 필요를 고려하여 전문적인 치료 서비스를 제공합니다."
+      },
+      {
+        "type": "paragraph",
+        "text": "디딤카드 이용 가능 프로그램, 이용 절차 및 예약에 관한 자세한 사항은 연구소로 문의해 주세요."
+      }
+    ],
+    "publishedAt": null,
+    "recruitmentStartDate": null,
+    "recruitmentEndDate": null,
+    "eventEndDate": null,
+    "icon": "certificate",
+    "isPublished": true,
+    "isPinned": false
+  },
+  {
+    "id": "assessment-opening-event-2026",
+    "category": "안내",
+    "title": "지능·언어·정서심리·기질검사 오픈 이벤트",
+    "summary": [
+      "검사비 할인 이벤트",
+      "2026년 12월 31일까지",
+      "사전 예약 및 상담 문의"
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "아이의 현재 발달 수준과 강점을 이해하고 필요한 지원 방향을 찾으실 수 있도록 검사비 할인 이벤트를 진행합니다."
+      },
+      {
+        "type": "heading",
+        "text": "검사 항목"
+      },
+      {
+        "type": "list",
+        "items": [
+          "웩슬러 지능검사",
+          "언어발달검사 및 언어평가",
+          "정서 및 심리검사",
+          "기질 및 성격검사(TCI/JTCI)"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "이벤트 기간"
+      },
+      {
+        "type": "paragraph",
+        "text": "2026년 12월 31일까지"
+      },
+      {
+        "type": "paragraph",
+        "text": "검사별 비용 및 예약 가능 일정은 전화 또는 카카오톡 상담을 통해 확인해 주세요."
+      }
+    ],
+    "publishedAt": null,
+    "recruitmentStartDate": null,
+    "recruitmentEndDate": null,
+    "eventEndDate": "2026-12-31",
+    "icon": "assessment",
+    "isPublished": true,
+    "isPinned": false
+  }
+]
