@@ -62,7 +62,7 @@
       });
     });
 
-    $('a', siteNav).forEach(function (link) {
+    $$('a', siteNav).forEach(function (link) {
       link.addEventListener('click', function () {
         if (link.hasAttribute('data-show-notices')) revealNoticeList();
         var hash = link.getAttribute('href');
